@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCERT Class 10 Social Science - Master Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --accent: #8b5cf6;
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Animated Background */
+        .bg-gradient-animate {
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #312e81, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 10px 40px -10px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1; 
+        }
+
+        /* Utilities */
+        .text-gradient {
+            background: linear-gradient(to right, #818cf8, #c084fc, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .accordion-content {
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+            max-height: 0;
+            overflow: hidden;
+        }
+        
+        .accordion-content.active {
+            max-height: 2000px; /* Arbitrary large number */
+        }
+
+        .nav-item.active {
+            background: rgba(99, 102, 241, 0.2);
+            border-left: 4px solid #818cf8;
+            color: #818cf8;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <div class="bg-gradient-animate"></div>
+    
+    <!-- Navigation -->
+    <nav class="glass sticky top-0 z-50 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="showDashboard()">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-500/30">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span class="brand-font text-xl font-bold text-white tracking-wide">Class 10 <span class="text-indigo-400">Social Science</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <button onclick="showDashboard()" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-white hover:text-indigo-400 transition-colors">Dashboard</button>
+                        <button onclick="scrollToSection('history')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white transition-colors">History</button>
+                        <button onclick="scrollToSection('geography')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white transition-colors">Geography</button>
+                        <button onclick="scrollToSection('civics')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white transition-colors">Civics</button>
+                        <button onclick="scrollToSection('economics')" class="nav-btn px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:text-white transition-colors">Economics</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-container" class="flex-grow container mx-auto px-4 py-8 max-w-7xl relative z-10">
+        
+        <!-- Hero Section -->
+        <div id="hero-section" class="text-center py-12 mb-12 fade-in">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Master Your <br>
+                <span class="text-gradient">Social Science</span> Exams
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-8">
+                Comprehensive chapter summaries, detailed explanations, and solved important questions for NCERT Class 10 CBSE Board.
+            </p>
+            <div class="flex justify-center gap-4">
+                <button onclick="scrollToSection('history')" class="px-8 py-3 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition-all shadow-lg shadow-indigo-500/40 hover:shadow-indigo-500/60 transform hover:-translate-y-1">
+                    Start Studying
+                </button>
+            </div>
+        </div>
+
+        <!-- Subject Cards Grid -->
+        <div id="subjects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 fade-in">
+            <!-- History Card -->
+            <div onclick="loadSubject('history')" class="glass-card rounded-2xl p-6 cursor-pointer group relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-orange-500/20 rounded-full blur-2xl group-hover:bg-orange-500/30 transition-all"></div>
+                <div class="w-14 h-14 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">History</h3>
+                <p class="text-gray-400 text-sm mb-4">India and the Contemporary World - II</p>
+                <div class="flex items-center text-orange-400 text-sm font-medium">
+                    <span>5 Chapters</span>
+                    <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            </div>
+
+            <!-- Geography Card -->
+            <div onclick="loadSubject('geography')" class="glass-card rounded-2xl p-6 cursor-pointer group relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-emerald-500/20 rounded-full blur-2xl group-hover:bg-emerald-500/30 transition-all"></div>
+                <div class="w-14 h-14 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-globe-asia"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Geography</h3>
+                <p class="text-gray-400 text-sm mb-4">Contemporary India - II</p>
+                <div class="flex items-center text-emerald-400 text-sm font-medium">
+                    <span>7 Chapters</span>
+                    <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            </div>
+
+            <!-- Civics Card -->
+            <div onclick="loadSubject('civics')" class="glass-card rounded-2xl p-6 cursor-pointer group relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-500/20 rounded-full blur-2xl group-hover:bg-blue-500/30 transition-all"></div>
+                <div class="w-14 h-14 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-balance-scale"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Political Science</h3>
+                <p class="text-gray-400 text-sm mb-4">Democratic Politics - II</p>
+                <div class="flex items-center text-blue-400 text-sm font-medium">
+                    <span>8 Chapters</span>
+                    <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            </div>
+
+            <!-- Economics Card -->
+            <div onclick="loadSubject('economics')" class="glass-card rounded-2xl p-6 cursor-pointer group relative overflow-hidden">
+                <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-purple-500/20 rounded-full blur-2xl group-hover:bg-purple-500/30 transition-all"></div>
+                <div class="w-14 h-14 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Economics</h3>
+                <p class="text-gray-400 text-sm mb-4">Understanding Economic Development</p>
+                <div class="flex items-center text-purple-400 text-sm font-medium">
+                    <span>5 Chapters</span>
+                    <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Content Area -->
+        <div id="content-area" class="hidden fade-in">
+            <button onclick="showDashboard()" class="mb-6 flex items-center text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Subjects
+            </button>
+            
+            <div class="glass rounded-2xl p-8 border border-white/10">
+                <div id="subject-header" class="mb-8 border-b border-white/10 pb-6">
+                    <!-- Populated by JS -->
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    <!-- Sidebar Navigation -->
+                    <div class="lg:col-span-1">
+                        <div class="sticky top-24 space-y-2" id="chapter-nav">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Main Content -->
+                    <div class="lg:col-span-3 space-y-6" id="chapter-content">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-white/10 mt-12 py-8 text-center text-gray-500 text-sm relative z-10 bg-slate-900/50 backdrop-blur-sm">
+        <p>Designed for Class 10 CBSE Students | NCERT Curriculum</p>
+    </footer>
+
+    <script>
+        // --- DATA STORE ---
+        const data = {
+            history: {
+                title: "History: India and the Contemporary World - II",
+                icon: "fa-landmark",
+                color: "orange",
+                chapters: [
+                    {
+                        id: "h1",
+                        title: "1. The Rise of Nationalism in Europe",
+                        summary: "This chapter discusses the concept of nationalism and how it emerged in Europe in the 19th century. It covers the French Revolution, the making of nationalism in Germany and Italy, and the strange case of Britain and the Balkans.",
+                        keyPoints: [
+                            "French Revolution and the idea of the Nation",
+                            "Making of Nationalism in Europe (Germany, Italy)",
+                            "Aristocracy and the new middle class",
+                            "The role of culture (art, poetry, stories) in nationalism",
+                            "The Balkan issue as a serious source of nationalist tension"
+                        ],
+                        questions: [
+                            {
+                                q: "Explain the concept of liberal nationalism which developed in Europe in early 19th century.",
+                                a: "Liberalism in early 19th century Europe meant different things to different people. For the new middle classes, it stood for freedom for the individual and equality of all before the law. Politically, it emphasized the concept of government by consent. It also stood for the end of autocracy and clerical privileges, a constitution, and representative government through parliament. Economically, liberalism stood for the freedom of markets and the abolition of state-imposed restrictions on the movement of goods and capital."
+                            },
+                            {
+                                q: "Describe the cause of the Silesian weavers' uprising.",
+                                a: "In 1845, Silesian weavers revolted against contractors who supplied them raw material and gave them orders for finished textiles but drastically reduced their payments. The weavers were facing widespread poverty and starvation. They attacked the contractors, destroying their property and demanding higher wages."
+                            },
+                            {
+                                q: "How was the history of nationalism in Britain unlike the rest of Europe?",
+                                a: "No British nation existed before the 18th century. The primary identities of people were ethnic ones (English, Welsh, Scot, Irish). The English nation grew in wealth and power, extending its influence over other nations. The English parliament was instrumental in forging a nation-state with England at its center. The symbols of the new Britain (the British flag, the national anthem, the English language) were actively promoted."
+                            }
+                        ]
+                    },
+                    {
+                        id: "h2",
+                        title: "2. Nationalism in India",
+                        summary: "This chapter links the growth of nationalism with the anti-colonial movement. It covers the First World War, Khilafat and Non-Cooperation, Differing Strands within the Movement, Civil Disobedience, and the Sense of Collective Belonging.",
+                        keyPoints: [
+                            "The First World War, Khilafat and Non-Cooperation",
+                            "The Rowlatt Satyagraha and Jallianwala Bagh",
+                            "The Non-Cooperation and Khilafat Movement",
+                            "Civil Disobedience Movement (Salt March)",
+                            "How did people see themselves as part of the Indian nation?"
+                        ],
+                        questions: [
+                            {
+                                q: "What is meant by the idea of satyagraha?",
+                                a: "Satyagraha, literally meaning 'hold onto truth', was a novel method of mass agitation. It emphasized the power of truth and the need to search for truth. It suggested that if the cause was true, if the struggle was against injustice, then physical force was not necessary to fight the oppressor. A satyagrahi could win the battle through non-violence."
+                            },
+                            {
+                                q: "Why did Gandhi decide to withdraw the Non-Cooperation Movement in 1922?",
+                                a: "Gandhi withdrew the movement because it was turning violent. In February 1922, a mob of peasants attacked and torched a police station in Chauri Chaura (Gorakhpur), killing 22 policemen. Gandhi felt the movement was not ready for a mass struggle and needed more discipline and training in non-violence."
+                            },
+                            {
+                                q: "Explain the significance of the Salt March.",
+                                a: "The Salt March was significant because it was a direct attack on the monopoly of the British government on salt production. Salt was an essential item consumed by the rich and poor alike. By breaking the salt laws, Gandhi mobilized the masses against the British. It marked the beginning of the Civil Disobedience Movement."
+                            }
+                        ]
+                    },
+                    {
+                        id: "h3",
+                        title: "3. The Making of a Global World",
+                        summary: "This chapter traces the history of trade, migration, and capital flows across the world. It discusses the Pre-modern World, the Nineteenth Century (1815-1914), the Inter-war Economy, and Post-war Era.",
+                        keyPoints: [
+                            "Silk routes and food travels",
+                            "Conquest, disease and trade (America)",
+                            "The Nineteenth Century (1815-1914): A world economy takes shape",
+                            "The Great Depression (1929-1930s)",
+                            "Post-War Era: Bretton Woods and Liberalization"
+                        ],
+                        questions: [
+                            {
+                                q: "Explain the three types of movement or 'flows' within international economic exchange.",
+                                a: "The three types of flows are: 1. Flow of Trade: Trade in goods (e.g., cloth, wheat). 2. Flow of Labour: Migration of people in search of employment. 3. Flow of Capital: Movement of capital investments over long distances (e.g., investments to finance railway construction)."
+                            },
+                            {
+                                q: "What were the main causes of the Great Depression?",
+                                a: "Post-war economic problems (agricultural overproduction), stock market crash in the US (Wall Street Crash), and failure of banks. The withdrawal of US loans from Europe led to a severe economic crisis."
+                            }
+                        ]
+                    },
+                    {
+                        id: "h4",
+                        title: "4. The Age of Industrialization",
+                        summary: "This chapter focuses on the history of industrialization in Britain and India. It covers the history of industrialization in Britain, industrialization in India (cotton and iron/steel), and the impact of the factory system.",
+                        keyPoints: [
+                            "Proto-industrialization",
+                            "Pace of Industrial Change",
+                            "Hand Labour and Steam Power",
+                            "Industrialization in the colonies (India)",
+                            "The Age of Indian Textiles and Manchester"
+                        ],
+                        questions: [
+                            {
+                                q: "Explain what is meant by proto-industrialization.",
+                                a: "Proto-industrialization refers to the phase of industrial development in Europe and England before the establishment of factories. It was a decentralized production system controlled by merchants. Goods were produced by a vast number of producers working within their family farms, not in factories."
+                            },
+                            {
+                                q: "Why did some industrialists in nineteenth-century Europe prefer hand labour over machines?",
+                                a: "Machines were expensive and often broke down. Repair was costly. Seasonal industries required labour only for a few months. The demand for labour was seasonal. Also, the upper classes preferred handmade goods (textiles) because they symbolized class and refinement."
+                            }
+                        ]
+                    },
+                    {
+                        id: "h5",
+                        title: "5. Print Culture and the Modern World",
+                        summary: "This chapter discusses the history of print in Europe and India. It covers the First Printed Books, Print comes to Europe, The Print Revolution and its Impact, The Reading Mania, The Nineteenth Century, and India and the World of Print.",
+                        keyPoints: [
+                            "The First Printed Books (China, Japan, Korea)",
+                            "Gutenberg and the Printing Press",
+                            "Print Revolution and its impact",
+                            "Religious debates and fear of print",
+                            "Print and Censorship in India"
+                        ],
+                        questions: [
+                            {
+                                q: "What were the effects of the spread of print culture for poor people in nineteenth-century India?",
+                                a: "Very cheap small books were brought to markets in nineteenth-century Madras towns. Public libraries were set up from the early twentieth century, expanding access to books. From the late 19th century, issues of caste discrimination began to be written about."
+                            },
+                            {
+                                q: "Why did some people fear the effect of easily available printed books?",
+                                a: "Many were apprehensive of the effects that the easier access to the printed word and the wider circulation of books could have on people’s minds. It was feared that if there was no control over what was printed and read, then rebellious and irreligious thoughts might spread."
+                            }
+                        ]
+                    }
+                ]
+            },
+            geography: {
+                title: "Geography: Contemporary India - II",
+                icon: "fa-globe-asia",
+                color: "emerald",
+                chapters: [
+                    {
+                        id: "g1",
+                        title: "1. Resources and Development",
+                        summary: "This chapter discusses types of resources, development of resources, resource planning in India, land resources, land utilization, land use pattern in India, land degradation, and conservation measures.",
+                        keyPoints: [
+                            "Types of Resources (Natural, Human, Human-made)",
+                            "Resource Planning",
+                            "Land Resources (Land use pattern)",
+                            "Land Degradation and Conservation"
+                        ],
+                        questions: [
+                            {
+                                q: "What is resource planning? Why is it essential?",
+                                a: "Resource planning is a strategy for judicious use of resources. It is essential because resources are limited and unevenly distributed. Planning helps in reducing wastage, taking care of future generations, and ensuring sustainable development."
+                            },
+                            {
+                                q: "Distinguish between stock and reserve.",
+                                a: "Stock: Materials in the environment which have the potential to satisfy human needs but human beings do not have the appropriate technology to access them (e.g., water in the deep ocean). Reserve: Subset of stock which can be put into use with existing technical 'know-how' but their use has not been started (e.g., water in a dam)."
+                            }
+                        ]
+                    },
+                    {
+                        id: "g2",
+                        title: "2. Forest and Wildlife Resources",
+                        summary: "This chapter covers flora and fauna in India, vanishing forests, community and conservation, and conservation strategies.",
+                        keyPoints: [
+                            "Biodiversity or Biological Diversity",
+                            "Causes of depletion of flora and fauna",
+                            "Conservation of Forest and Wildlife in India",
+                            "Types and distribution of Forest and Wildlife resources",
+                            "Community and Conservation"
+                        ],
+                        questions: [
+                            {
+                                q: "What is biodiversity? Why is biodiversity important for human lives?",
+                                a: "Biodiversity is the variety of life forms found on earth. It is immensely rich in wildlife and cultivated species, diverse in form and function, but closely integrated in a system through multiple networks of interdependencies. It is important because we directly or indirectly depend on flora and fauna for food, medicine, shelter, and ecological balance."
+                            }
+                        ]
+                    },
+                    {
+                        id: "g3",
+                        title: "3. Water Resources",
+                        summary: "This chapter discusses water scarcity, multi-purpose river projects, rainwater harvesting, and dam construction.",
+                        keyPoints: [
+                            "Water Scarcity and the need for water conservation",
+                            "Multi-Purpose River Projects and Integrated Water Resources Management",
+                            "Rainwater Harvesting",
+                            "Dams: Advantages and Disadvantages"
+                        ],
+                        questions: [
+                            {
+                                q: "Compare the advantages and disadvantages of multi-purpose river projects.",
+                                a: "Advantages: Irrigation, electricity generation, flood control, water supply for domestic/industrial use. Disadvantages: Displacement of people, environmental damage, sedimentation, high cost, inequitable distribution of water."
+                            }
+                        ]
+                    },
+                    {
+                        id: "g4",
+                        title: "4. Agriculture",
+                        summary: "This chapter covers types of farming, cropping pattern, major crops, and technological and institutional reforms.",
+                        keyPoints: [
+                            "Types of Farming (Primitive, Intensive, Commercial)",
+                            "Cropping Pattern (Rabi, Kharif, Zaid)",
+                            "Major Crops (Rice, Wheat, Cotton, Sugarcane)",
+                            "Technological and Institutional Reforms"
+                        ],
+                        questions: [
+                            {
+                                q: "Distinguish between intensive and extensive farming.",
+                                a: "Intensive Farming: High inputs of labour and capital per unit area. Extensive Farming: Large farms with low inputs per unit area."
+                            }
+                        ]
+                    },
+                    {
+                        id: "g5",
+                        title: "5. Minerals and Energy Resources",
+                        summary: "This chapter discusses what is a mineral, modes of occurrence, classification of minerals, conservation of minerals, energy resources, and conservation of energy resources.",
+                        keyPoints: [
+                            "Occurrence of Minerals",
+                            "Ferrous and Non-Ferrous Minerals",
+                            "Non-Metallic Minerals",
+                            "Rock Minerals",
+                            "Conventional and Non-Conventional Sources of Energy"
+                        ],
+                        questions: [
+                            {
+                                q: "Why is conservation of minerals essential?",
+                                a: "Mineral resources are finite and non-renewable. Rich mineral deposits take millions of years to form. Rapid consumption leads to depletion. Conservation is necessary for future generations."
+                            }
+                        ]
+                    },
+                    {
+                        id: "g6",
+                        title: "6. Manufacturing Industries",
+                        summary: "This chapter covers the importance of manufacturing, contribution of industry to national economy, industrial location, classification of industries, and agglomeration economies.",
+                        keyPoints: [
+                            "Importance of Manufacturing",
+                            "Industrial Location",
+                            "Classification of Industries (Agro, Mineral, Chemical, etc.)",
+                            "Industrial Pollution and Environmental Degradation"
+                        ],
+                        questions: [
+                            {
+                                q: "What is manufacturing? Why is it considered the backbone of economic development?",
+                                a: "Manufacturing is the production of goods in large quantities after processing raw materials. It is the backbone because it reduces dependence on agriculture, provides jobs, eradicates unemployment, and contributes to trade and exports."
+                            }
+                        ]
+                    },
+                    {
+                        id: "g7",
+                        title: "7. Lifelines of National Economy",
+                        summary: "This chapter discusses transport, communication, trade, and tourism as lifelines of the economy.",
+                        keyPoints: [
+                            "Means of Transport (Roadways, Railways, Pipelines, Waterways, Airways)",
+                            "Communication",
+                            "International Trade",
+                            "Tourism as a Trade"
+                        ],
+                        questions: [
+                            {
+                                q: "Why are railways important for India?",
+                                a: "Railways bind the economic life of the country. They help in the movement of goods and passengers over long distances. They are the principal mode of transportation for freight and passengers."
+                            }
+                        ]
+                    }
+                ]
+            },
+            civics: {
+                title: "Political Science: Democratic Politics - II",
+                icon: "fa-balance-scale",
+                color: "blue",
+                chapters: [
+                    {
+                        id: "c1",
+                        title: "1. Power Sharing",
+                        summary: "This chapter explains how power is shared in democracies. It covers Belgium and Sri Lanka, why power sharing is desirable, forms of power sharing, and horizontal and vertical power sharing.",
+                        keyPoints: [
+                            "Case Studies: Belgium and Sri Lanka",
+                            "Majoritarianism in Sri Lanka",
+                            "Accommodation in Belgium",
+                            "Why is power sharing desirable?",
+                            "Forms of Power Sharing"
+                        ],
+                        questions: [
+                            {
+                                q: "What are the different forms of power sharing in modern democracies?",
+                                a: "1. Horizontal distribution: Legislature, Executive, Judiciary. 2. Vertical distribution (Federalism): Union, State, Local. 3. Among social groups: Community Government. 4. Among political parties, pressure groups, and movements."
+                            }
+                        ]
+                    },
+                    {
+                        id: "c2",
+                        title: "2. Federalism",
+                        summary: "This chapter discusses what is federalism, what makes India a federal country, how is federalism practiced, and decentralization in India.",
+                        keyPoints: [
+                            "What is Federalism?",
+                            "Key Features of Federalism",
+                            "What makes India a Federal Country?",
+                            "How is Federalism Practiced?",
+                            "Decentralization in India"
+                        ],
+                        questions: [
+                            {
+                                q: "Distinguish between coming together federations and holding together federations.",
+                                a: "Coming Together: Independent states come together to form a bigger unit (USA, Australia). They share power. Holding Together: Large country decides to divide power between constituent states and national government (India, Spain, Belgium)."
+                            }
+                        ]
+                    },
+                    {
+                        id: "c3",
+                        title: "3. Democracy and Diversity",
+                        summary: "This chapter covers the story of Mexico Olympics, origins of social differences, overlapping and cross-cutting differences, politics of social divisions, and outcomes of democracy.",
+                        keyPoints: [
+                            "Origins of Social Differences",
+                            "Overlapping and Cross-cutting differences",
+                            "Politics of Social Divisions",
+                            "Impact of social divisions on politics"
+                        ],
+                        questions: [
+                            {
+                                q: "Discuss three factors that determine the outcomes of politics of social divisions.",
+                                a: "1. How people perceive their identities. 2. How political leaders raise the demands of any community. 3. How the government reacts to demands of different groups."
+                            }
+                        ]
+                    },
+                    {
+                        id: "c4",
+                        title: "4. Gender, Religion and Caste",
+                        summary: "This chapter discusses gender and politics, religion and politics, and caste and politics.",
+                        keyPoints: [
+                            "Gender and Politics",
+                            "Religion and Politics",
+                            "Caste and Politics"
+                        ],
+                        questions: [
+                            {
+                                q: "Mention different aspects of life in which women are discriminated or disadvantaged in India.",
+                                a: "Literacy rate, sex-selective abortion, unequal wages, harassment, low representation in Parliament."
+                            }
+                        ]
+                    },
+                    {
+                        id: "c5",
+                        title: "5. Popular Struggles and Movements",
+                        summary: "This chapter covers popular struggles in Nepal and Bolivia, mobilization and organizations, and pressure groups and movements.",
+                        keyPoints: [
+                            "Movement for Democracy in Nepal",
+                            "Bolivia's Water War",
+                            "Mobilization and Organizations",
+                            "Pressure Groups and Movements"
+                        ],
+                        questions: [
+                            {
+                                q: "What is the difference between a pressure group and a political party?",
+                                a: "Pressure groups aim to influence government policies, while political parties aim to directly control or share power. Pressure groups are not directly engaged in politics."
+                            }
+                        ]
+                    },
+                    {
+                        id: "c6",
+                        title: "6. Political Parties",
+                        summary: "This chapter explains why do we need political parties, how many parties should we have, national political parties, state parties, and challenges to political parties.",
+                        keyPoints: [
+                            "Why do we need Political Parties?",
+                            "How many Parties should we have?",
+                            "National Political Parties",
+                            "State Parties",
+                            "Challenges to Political Parties"
+                        ],
+                        questions: [
+                            {
+                                q: "What are the main functions of a political party?",
+                                a: "1. Contest elections. 2. Form and run governments. 3. Play the role of opposition. 4. Shape public opinion. 5. Provide access to government machinery and welfare schemes."
+                            }
+                        ]
+                    },
+                    {
+                        id: "c7",
+                        title: "7. Outcomes of Democracy",
+                        summary: "This chapter assesses the outcomes of democracy. It covers how do we assess democracy's outcomes, accountable and responsive government, economic growth and development, reduction of inequality and poverty, and accommodation of social diversity.",
+                        keyPoints: [
+                            "How do we assess democracy's outcomes?",
+                            "Accountable, responsive and legitimate government",
+                            "Economic growth and development",
+                            "Reduction of inequality and poverty",
+                            "Accommodation of social diversity"
+                        ],
+                        questions: [
+                            {
+                                q: "How does democracy produce an accountable, responsive and legitimate government?",
+                                a: "Democracy ensures that people have the right to choose their rulers. If they don't like them, they can change them. It is based on political equality. It produces a government that follows procedures and is accountable to the people."
+                            }
+                        ]
+                    },
+                    {
+                        id: "c8",
+                        title: "8. Challenges to Democracy",
+                        summary: "This chapter discusses the challenges faced by democracies, political reforms, and redefining democracy.",
+                        keyPoints: [
+                            "Thinking about challenges",
+                            "Different types of challenges",
+                            "Political Reforms",
+                            "Redefining Democracy"
+                        ],
+                        questions: [
+                            {
+                                q: "What are the different types of challenges faced by democracies?",
+                                a: "1. Foundational challenge: Transition to democracy. 2. Challenge of expansion: Applying principles to all regions/social groups. 3. Deepening of democracy: Strengthening institutions."
+                            }
+                        ]
+                    }
+                ]
+            },
+            economics: {
+                title: "Economics: Understanding Economic Development",
+                icon: "fa-chart-line",
+                color: "purple",
+                chapters: [
+                    {
+                        id: "e1",
+                        title: "1. Development",
+                        summary: "This chapter introduces the concept of development, different people having different goals, national development, how to compare different countries, income and other criteria, and public facilities.",
+                        keyPoints: [
+                            "What Development Promises",
+                            "Income and other goals",
+                            "National Development",
+                            "How to compare different countries?",
+                            "Income and other criteria",
+                            "Sustainability of Development"
+                        ],
+                        questions: [
+                            {
+                                q: "What are the two criteria used to compare the development of different countries?",
+                                a: "1. Average Income (Per Capita Income). 2. Human Development Index (HDI) which includes health (life expectancy) and education (literacy rate, gross enrollment ratio)."
+                            }
+                        ]
+                    },
+                    {
+                        id: "e2",
+                        title: "2. Sectors of the Indian Economy",
+                        summary: "This chapter discusses sectors of economic activities, comparing the three sectors, historical changes in sectors, rising importance of the tertiary sector, employment generation, and division of sectors as organized and unorganized.",
+                        keyPoints: [
+                            "Sectors of Economic Activities",
+                            "Comparing the three sectors",
+                            "Rising importance of the tertiary sector",
+                            "Where are most people employed?",
+                            "Organised and Unorganised Sector"
+                        ],
+                        questions: [
+                            {
+                                q: "Explain the difference between primary, secondary and tertiary sectors.",
+                                a: "Primary: Activities connected with extraction and production of natural resources (Agriculture, Fishing). Secondary: Activities in which natural products are changed into other forms (Manufacturing). Tertiary: Activities that help in the development of primary and secondary sectors (Transport, Banking)."
+                            }
+                        ]
+                    },
+                    {
+                        id: "e3",
+                        title: "3. Money and Credit",
+                        summary: "This chapter covers money as a medium of exchange, modern forms of money, loan activities of banks, two different credit situations, terms of credit, formal sector credit in India, and self-help groups.",
+                        keyPoints: [
+                            "Money as a medium of exchange",
+                            "Modern forms of Money",
+                            "Loan activities of Banks",
+                            "Two different credit situations",
+                            "Terms of Credit",
+                            "Formal Sector Credit in India",
+                            "Self Help Groups (SHGs)"
+                        ],
+                        questions: [
+                            {
+                                q: "Why do banks and cooperative societies need to lend more?",
+                                a: "To ensure cheap and affordable credit to the poor and marginalized, reducing dependence on informal sources like moneylenders who charge high interest rates."
+                            }
+                        ]
+                    },
+                    {
+                        id: "e4",
+                        title: "4. Globalisation and the Indian Economy",
+                        summary: "This chapter discusses production across countries, interlinking production across countries, foreign trade and integration of markets, what is globalization, factors that have enabled globalization, world trade organization, and impact of globalization in India.",
+                        keyPoints: [
+                            "Production across countries",
+                            "Foreign Trade and Integration of Markets",
+                            "What is Globalization?",
+                            "Factors that have enabled Globalisation",
+                            "World Trade Organisation",
+                            "Impact of Globalization in India",
+                            "Fair Globalization"
+                        ],
+                        questions: [
+                            {
+                                q: "What is globalization? What are the factors that have enabled globalization?",
+                                a: "Globalization is the process of integration of the economy of a country with the world economy. Factors: Technology (Internet, Telecommunication), Liberalization, Foreign Direct Investment (FDI)."
+                            }
+                        ]
+                    },
+                    {
+                        id: "e5",
+                        title: "5. Consumer Rights",
+                        summary: "This chapter covers the consumer in the marketplace, consumer movement, consumer rights, taking the consumer movement forward, and the role of the government.",
+                        keyPoints: [
+                            "The consumer in the marketplace",
+                            "Consumer Movement",
+                            "Consumer Rights",
+                            "Taking the consumer movement forward"
+                        ],
+                        questions: [
+                            {
+                                q: "What are the major consumer rights?",
+                                a: "1. Right to Safety. 2. Right to Information. 3. Right to Choose. 4. Right to Seek Redressal. 5. Right to Representation."
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // --- APP LOGIC ---
+
+        function showDashboard() {
+            document.getElementById('hero-section').classList.remove('hidden');
+            document.getElementById('subjects-grid').classList.remove('hidden');
+            document.getElementById('content-area').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function loadSubject(subjectKey) {
+            const subject = data[subjectKey];
+            if (!subject) return;
+
+            // Hide dashboard
+            document.getElementById('hero-section').classList.add('hidden');
+            document.getElementById('subjects-grid').classList.add('hidden');
+            
+            const contentArea = document.getElementById('content-area');
+            contentArea.classList.remove('hidden');
+
+            // Set Header
+            const headerHTML = `
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-${subject.color}-500/20 text-${subject.color}-400 flex items-center justify-center text-3xl shadow-lg">
+                        <i class="fas ${subject.icon}"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-white">${subject.title}</h2>
+                        <p class="text-gray-400">Select a chapter to view summary and important questions</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('subject-header').innerHTML = headerHTML;
+
+            // Set Sidebar Nav
+            const navContainer = document.getElementById('chapter-nav');
+            navContainer.innerHTML = subject.chapters.map((ch, index) => `
+                <button onclick="loadChapter('${subjectKey}', ${index})" id="nav-${index}" class="w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 hover:bg-white/5 text-gray-400 hover:text-white border border-transparent hover:border-white/10">
+                    ${ch.title}
+                </button>
+            `).join('');
+
+            // Load first chapter by default
+            loadChapter(subjectKey, 0);
+        }
+
+        function loadChapter(subjectKey, chapterIndex) {
+            const subject = data[subjectKey];
+            const chapter = subject.chapters[chapterIndex];
+
+            // Update Active Nav
+            document.querySelectorAll('#chapter-nav button').forEach(btn => {
+                btn.classList.remove('active', 'bg-indigo-600', 'text-white', 'shadow-lg');
+                btn.classList.add('text-gray-400');
+            });
+            const activeBtn = document.getElementById(`nav-${chapterIndex}`);
+            activeBtn.classList.add('active', 'shadow-lg');
+            activeBtn.classList.remove('text-gray-400');
+
+            // Render Content
+            const contentContainer = document.getElementById('chapter-content');
+            
+            const questionsHTML = chapter.questions.map((q, i) => `
+                <div class="glass-card rounded-xl p-6 border-l-4 border-${subject.color}-500">
+                    <div class="flex items-start gap-3 mb-3">
+                        <span class="flex-shrink-0 w-8 h-8 rounded-full bg-${subject.color}-500/20 text-${subject.color}-400 flex items-center justify-center font-bold text-sm">Q${i+1}</span>
+                        <h4 class="text-lg font-semibold text-white leading-snug">${q.q}</h4>
+                    </div>
+                    <div class="pl-11">
+                        <p class="text-gray-300 leading-relaxed">${q.a}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            const keyPointsHTML = chapter.keyPoints.map(point => `
+                <li class="flex items-start gap-2">
+                    <i class="fas fa-check-circle text-${subject.color}-400 mt-1"></i>
+                    <span class="text-gray-300">${point}</span>
+                </li>
+            `).join('');
+
+            contentContainer.innerHTML = `
+                <div class="animate-fade-in">
+                    <div class="glass-card rounded-2xl p-8 mb-8">
+                        <h3 class="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+                            <i class="fas fa-book-open text-${subject.color}-400"></i>
+                            ${chapter.title}
+                        </h3>
+                        <div class="prose prose-invert max-w-none">
+                            <p class="text-lg text-gray-300 leading-relaxed mb-6">${chapter.summary}</p>
+                            
+                            <div class="bg-white/5 rounded-xl p-6 border border-white/5">
+                                <h4 class="text-sm uppercase tracking-wider text-${subject.color}-400 font-bold mb-4">Key Concepts</h4>
+                                <ul class="space-y-2">
+                                    ${keyPointsHTML}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="h-px bg-white/10 flex-grow"></div>
+                        <h3 class="text-xl font-bold text-white">Important Questions & Answers</h3>
+                        <div class="h-px bg-white/10 flex-grow"></div>
+                    </div>
+
+                    <div class="space-y-4">
+                        ${questionsHTML}
+                    </div>
+                </div>
+            `;
+        }
+
+        function scrollToSection(id) {
+            // If on dashboard, load subject. If not, scroll.
+            if(id === 'history' || id === 'geography' || id === 'civics' || id === 'economics') {
+                loadSubject(id);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add simple fade animation class dynamically
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .animate-fade-in {
+                    animation: fadeIn 0.5s ease-out forwards;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+    </script>
+</body>
+</html>
